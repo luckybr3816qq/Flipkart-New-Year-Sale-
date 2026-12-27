@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart Clone - Shop & Pay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #f1f3f6;
+            padding-bottom: 50px;
+        }
+
+        /* Header */
+        header {
+            background-color: #2874f0;
+            width: 100%;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ffe500;
+        }
+
+        /* Container */
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 15px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            background-color: #fff;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #212121;
+            margin-bottom: 5px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-desc {
+            font-size: 12px;
+            color: #878787;
+            margin-bottom: 10px;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .current-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #212121;
+        }
+
+        .original-price {
+            font-size: 12px;
+            color: #878787;
+            text-decoration: line-through;
+        }
+
+        .discount {
+            font-size: 12px;
+            color: #388e3c;
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #ff9f00;
+            color: white;
+            border: none;
+            border-radius: 2px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .buy-btn:hover {
+            background-color: #f39c12;
+        }
+
+        /* Payment Section (Hidden by default) */
+        #payment-section {
+            display: none;
+            background: white;
+            width: 95%;
+            max-width: 800px;
+            margin: 20px auto;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .payment-header {
+            background-color: #2874f0;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .payment-body {
+            padding: 20px;
+        }
+
+        .order-summary {
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-product-name {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .order-price {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pay-option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .pay-option:hover {
+            background-color: #f7f9fc;
+        }
+
+        .pay-option input {
+            margin-right: 15px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .pay-option img {
+            width: 120px;
+            height: 25px;
+            margin-left: 10px;
+            object-fit: contain;
+        }
+
+        .pay-option-label {
+            flex-grow: 1;
+            font-size: 14px;
+            color: #212121;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #ff9f00;
+            color: white;
+            border: none;
+            border-radius: 2px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .pay-btn:hover {
+            background-color: #f39c12;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #2874f0;
+            cursor: pointer;
+            margin-bottom: 10px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Flipkart <span>Plus</span></div>
+    </header>
+
+    <!-- Product Section -->
+    <div class="container" id="product-section">
+        <h2 style="margin-bottom: 15px; color: #333;">Big Billion Days Sale</h2>
+        <div class="product-grid" id="product-list">
+            <!-- Products will be injected via JS -->
+        </div>
+    </div>
+
+    <!-- Payment Section -->
+    <div id="payment-section">
+        <div class="payment-header">
+            Select Payment Method
+        </div>
+        <div class="payment-body">
+            <button class="back-btn" onclick="showProducts()">← Back to Shopping</button>
+            
+            <div class="order-summary">
+                <div>
+                    <div class="order-product-name" id="selected-product-name">Product Name</div>
+                    <div style="font-size: 12px; color: #878787;">Estimated Delivery: 3-4 Days</div>
+                </div>
+                <div class="order-price" id="selected-product-price">₹0</div>
+            </div>
+
+            <h4 style="margin-bottom: 10px; color: #555;">Choose Payment</h4>
+            <div class="payment-methods">
+                
+                <!-- Google Pay -->
+                <label class="pay-option">
+                    <input type="radio" name="payment" value="gpay">
+                    <span class="pay-option-label">Google Pay</span>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_Pay_Logo.svg/2560px-Google_Pay_Logo.svg.png" alt="GPay">
+                </label>
+
+                <!-- PhonePe -->
+                <label class="pay-option">
+                    <input type="radio" name="payment" value="phonepe">
+                    <span class="pay-option-label">PhonePe</span>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/PhonePe_Logo.svg/2560px-PhonePe_Logo.svg.png" alt="PhonePe">
+                </label>
+
+                <!-- Credit/Debit Card -->
+                <label class="pay-option">
+                    <input type="radio" name="payment" value="card">
+                    <span class="pay-option-label">Credit / Debit / ATM Card</span>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1200px-Mastercard-logo.svg.png" alt="Mastercard">
+                </label>
+
+                <!-- Net Banking -->
+                <label class="pay-option">
+                    <input type="radio" name="payment" value="netbanking">
+                    <span class="pay-option-label
